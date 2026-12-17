@@ -1,4 +1,20 @@
 # SkillSimm — Speaker notes
+What we would think: AI replace jobs, so no jobs, small business make higher profits
+
+Reality: AI create anxiety, entry jobs are eliminated, small business struggle to compete with large firms that have more budget with AI usages. 
+
+Disconnection: simulation (intership, drill, etc.)
+
+Student painpoints:
+AI reduce the trail and error costs
+
+Small business painpoints:
+AI prepared the students for the efficient workflow and lower the costs. 
+
+
+
+
+
 
 ## 1. Learn by doing
 

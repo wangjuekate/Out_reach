@@ -1,0 +1,2 @@
+- [Management](./ImportanceManagement/Importance_Management.html)
+- [Simulation Impact] (./SmallBusiness/SkillSimm_Impact.html)
