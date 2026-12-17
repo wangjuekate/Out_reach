@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillSimm · A practice field for real business</title>
+<style>
+:root{--ink:#111827;--muted:#465568;--line:#cfdbdb;--teal:#0f766e;--light:#e5f5ef;--gold:#ffbe60}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font:21px/1.29 "Helvetica Neue",Arial,sans-serif}
+main{width:960px;height:700px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1))}
+section{width:960px;height:700px;padding:31px 44px 28px;position:relative;display:none}
+section.active{display:block}header,footer,.row,.lead,.stat,.step,nav{display:flex;align-items:center}
+header{justify-content:space-between;font-size:16px;font-weight:700;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase}
+header b{font-size:20px;letter-spacing:-.55px;text-transform:none;color:var(--ink)}
+header b span{color:var(--teal)}
+h1,h2,p,blockquote{margin:0}h1{font-size:44px;line-height:1.08;letter-spacing:-1.2px;margin:14px 0 13px}h2{font-size:23px;line-height:1.2}strong{color:var(--teal)}
+footer{position:absolute;bottom:23px;left:44px;right:44px;justify-content:space-between;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+svg{flex:none;stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lead{gap:18px;background:var(--light);padding:9px 18px;border-radius:8px;font-size:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:23px 0 18px}
+.stat{gap:15px;margin-top:12px;font-size:20px}.stat b{font-size:42px;line-height:1.12;letter-spacing:-1px;color:var(--teal);min-width:89px}
+.chart{border-left:1px solid var(--line);padding-left:28px}
+.bar{display:grid;grid-template-columns:78px 1fr 62px;gap:9px;align-items:center;margin-top:11px;font-size:18px;font-variant-numeric:tabular-nums}
+.bar i{background:#e7edee;display:block;height:18px;border-radius:3px;overflow:hidden}.bar i:before{content:"";display:block;background:var(--teal);width:var(--p);height:100%}
+.chart p{margin-top:14px;font-size:18px;color:var(--muted)}
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px}
+blockquote{border-left:4px solid var(--teal);padding-left:14px;font-size:19px;line-height:1.3;font-style:italic}
+.sub{font-size:22px;color:var(--muted)}
+.row{gap:20px;border-bottom:1px solid var(--line);padding:9px 0}.row svg{width:76px;height:66px}.row p{font-size:20px;margin-top:4px}
+.case{margin-top:18px;background:var(--light);border-radius:8px;padding:15px 20px}
+.case p{margin-top:6px;font-size:20px}
+.check{margin-top:17px;font-size:20px}
+.steps{margin:9px 0}.step{gap:18px;min-height:78px;border-bottom:1px solid var(--line)}.step svg{width:69px;height:64px}
+.step p{font-size:20px;margin-top:3px}.step b{font-size:23px;color:var(--teal)}
+.plan{margin-top:17px;font-weight:700;color:var(--teal);font-size:23px}
+.end{background:var(--light);border-radius:8px;margin-top:14px;padding:13px 18px;font-size:20px}
+nav{position:fixed;bottom:5px;right:15px;gap:10px;font-size:15px;color:var(--muted)}
+button{border:1px solid var(--line);background:white;color:var(--teal);border-radius:5px;font-size:18px;padding:3px 9px;cursor:pointer}button:disabled{opacity:.35;cursor:default}
+@media screen{body{overflow:hidden}main{top:calc(50% - 17px)}}
+@media print{@page{size:10in 7.291667in;margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}main{position:static;transform:none;height:auto}section{display:block;break-after:page}section:last-child{break-after:auto}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="shop" viewBox="0 0 80 70">
+<path fill="#e5f5ef" d="M12 26h56v36H12z"/><path fill="white" d="M20 37h16v25H20zM44 37h16v14H44z"/>
+<path fill="#ffbe60" d="M7 23 15 8h50l8 15q0 14-16 6-9 8-17 0-9 8-17 0-16 8-16-6z"/>
+<path d="M23 29v-6l4-15m13 21V8m17 21v-6L53 8M6 62h68"/>
+</symbol>
+<symbol id="movie" viewBox="0 0 80 70">
+<path fill="#e5f5ef" d="M10 25h60v37H10z"/><path fill="#ffbe60" d="M8 14 67 4l2 11-59 10z"/><path d="m20 12 9 9m8-12 9 9m8-12 9 9M10 34h60"/><path fill="#0f766e" d="M34 40v16l14-8z"/>
+</symbol>
+<symbol id="mail" viewBox="0 0 80 70">
+<rect x="6" y="15" width="61" height="44" rx="5" fill="#e5f5ef"/><path d="m8 18 28 23 29-23M9 56l19-21m36 21L45 35"/>
+<circle cx="61" cy="17" r="14" fill="#ffbe60"/><path d="m54 17 5 5 9-10"/>
+</symbol>
+<symbol id="game" viewBox="0 0 80 70">
+<path fill="#b9eadb" d="M25 15h30q12 0 15 17l4 18c2 13-10 16-17 6L49 46H31l-8 10C16 66 4 63 6 50l4-18q3-17 15-17z"/>
+<path d="M17 31h14m-7-7v14"/><circle cx="52" cy="34" r="4" fill="#ffbe60"/><circle cx="61" cy="26" r="4" fill="white"/>
+</symbol>
+<symbol id="school" viewBox="0 0 80 70">
+<path fill="#b9eadb" d="M18 30v17q22 17 44 0V30"/><path fill="#ffbe60" d="m4 25 36-15 36 15-36 15z"/><path d="M40 25 9 38v15m-4 6 4-6 4 6"/>
+</symbol>
+<symbol id="board" viewBox="0 0 80 70">
+<rect x="9" y="8" width="62" height="40" rx="3" fill="#e5f5ef"/><path d="M40 48v13m-14 2 8-15m20 15-8-15M21 36l13-12 9 7 15-14m-10 0h10v10"/>
+</symbol>
+<symbol id="town" viewBox="0 0 80 70">
+<path fill="#ffbe60" d="M6 23 40 5l34 18z"/><path fill="#b9eadb" d="M14 23h10v30H14zm21 0h10v30H35zm21 0h10v30H56z"/><path d="M9 53h62v8H9zM5 61h70"/>
+</symbol>
+</defs></svg>
+<main>
+<section class="active" aria-label="Students">
+<header><b>Skill<span>Simm</span></b>Students</header>
+<h1>Learn by doing</h1>
+<div class="lead"><svg width="100" height="72" viewBox="0 0 100 72" aria-hidden="true">
+<path d="M94 5v60M63 20h31M65 22l6 24h14l6-24M70 24l14 21m3-21L72 45"/>
+<circle cx="31" cy="36" r="26" fill="#ffbe60"/><path d="M8 24l46 24M19 59l24-46M30 10q7 21 27 23M5 39q20 2 27 23"/>
+</svg><p>A basketball team practices before a game. <strong>SkillSimm lets students practice running a business</strong> before they spend real money.</p></div>
+<div class="grid">
+<div><h2>How much did students learn?</h2>
+<div class="stat"><b>91%</b>said they learned as much as in most classes or more.</div>
+<div class="stat"><b>43%</b>said they learned more than in most classes.</div>
+<div class="stat"><b>29</b>of 133 students who wrote about what they liked most named the games.</div>
+</div>
+<div class="chart"><h2>How many answers were right?</h2>
+<div class="bar">Round 1<i style="--p:93.9%"></i><b>93.9%</b></div>
+<div class="bar">Round 2<i style="--p:95.1%"></i><b>95.1%</b></div>
+<div class="bar">Round 3<i style="--p:82.2%"></i><b>82.2%</b></div>
+<div class="bar">Round 4<i style="--p:87%"></i><b>87.0%</b></div>
+<p>Scores rose <strong>4.8 points</strong> from round 3 to 4. Each round had new questions. The final score was below the first.</p></div>
+</div>
+<h2>What students said about the games</h2>
+<div class="quote">
+<blockquote>“We were able to learn by doing simulations, not just being told information.”</blockquote>
+<blockquote>“The simulations were extremely interactive and extremely helpful in learning the content.”</blockquote>
+</div>
+<footer><span>Fall 2026 · MEMT 2234 and 3235 · 166 answers about learning · 32 teams in all four rounds</span>1 / 3</footer>
+</section>
+<section aria-label="Small businesses">
+<header><b>Skill<span>Simm</span></b>Small businesses</header>
+<h1>Try a new way to work</h1>
+<p class="sub">A small business can practice a job with AI helpers before it pays for a change.</p>
+<div class="row"><svg aria-hidden="true"><use href="#movie"/></svg><div><h2>Make a video each week</h2><p>Try a new way to write, film and check a video. <strong>Could the team finish sooner?</strong></p></div></div>
+<div class="row"><svg aria-hidden="true"><use href="#mail"/></svg><div><h2>Find new customers</h2><p>Pick who to email. Write a note and plan when to check back. <strong>Could they reach more people?</strong></p></div></div>
+<div class="row"><svg aria-hidden="true"><use href="#game"/></svg><div><h2>Make a video game</h2><p>Draw the characters, build one level and let players try it. <strong>Could the team spot problems before it builds more levels?</strong></p></div></div>
+<div class="case"><h2>Game studio practice &nbsp;·&nbsp; 4 roles &nbsp;·&nbsp; 25 steps &nbsp;·&nbsp; 2 hours</h2>
+<p>An artist, a coder, a game designer and a producer plan a short game demo. If players get stuck, <strong>who fixes it and who tests it again?</strong></p></div>
+<p class="check"><b>What would we count?</b> Time spent, money spent and mistakes caught.</p>
+<footer><span>5 practice games listed · 5 plays by the community · Also includes ad planning and online safety</span>2 / 3</footer>
+</section>
+<section aria-label="Class pilot">
+<header><b>Skill<span>Simm</span></b>Class project</header>
+<h1>Bring a real job to class</h1>
+<p class="sub">Local leaders bring the shops. I bring the students. We try ideas together.</p>
+<p class="plan">Our goal for one term &nbsp;·&nbsp; 5 shops &nbsp;·&nbsp; 260 students &nbsp;·&nbsp; about 65 teams</p>
+<div class="steps">
+<div class="step"><svg aria-hidden="true"><use href="#town"/></svg><div><b>1. Local leaders bring us together</b><p>City and state leaders invite small business owners to join the class.</p></div></div>
+<div class="step"><svg aria-hidden="true"><use href="#shop"/></svg><div><b>2. Each owner picks one job</b><p>“It takes all day to make one video. Can we do it faster?”</p></div></div>
+<div class="step"><svg aria-hidden="true"><use href="#school"/></svg><div><b>3. My students test a new way</b><p>I assign about 13 teams to each shop. Teams of four use SkillSimm to compare time, cost and quality.</p></div></div>
+<div class="step"><svg aria-hidden="true"><use href="#board"/></svg><div><b>4. Students show the owner what worked</b><p>The teams compare results and give each owner one plan to keep.</p></div></div>
+</div>
+<div class="end"><strong>The owner picks what comes next.</strong> Use the plan, save it for later or hire a team to do the work. Hiring a team takes a separate contract.</div>
+<footer><span>Join the class project &nbsp;·&nbsp; Introduce us to a local business with one job it wants to improve.</span>3 / 3</footer>
+</section>
+</main>
+<nav aria-label="Slide controls"><button id="prev" aria-label="Previous slide">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">→</button><button id="full" aria-label="Full screen">⛶</button><button id="print" aria-label="Print">Print</button></nav>
+<script>
+const slides=[...document.querySelectorAll('section')],get=id=>document.getElementById(id);
+let index=0,start;
+function fit(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/960,(innerHeight-40)/700))}
+function show(n){index=Math.min(2,Math.max(0,Number.isInteger(n)?n:0));slides.forEach((s,i)=>s.classList.toggle('active',i===index));get('prev').disabled=index===0;get('next').disabled=index===2;get('count').textContent=(index+1)+' / 3';history.replaceState(null,'','#/'+index)}
+get('prev').onclick=()=>show(index-1);get('next').onclick=()=>show(index+1);get('print').onclick=()=>window.print();
+get('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;
+if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key))show(index+1);
+if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))show(index-1);
+if(e.key==='Home')show(0);if(e.key==='End')show(2);if(e.key.toLowerCase()==='f')get('full').click()});
+addEventListener('touchstart',e=>start=e.changedTouches[0].clientX);
+addEventListener('touchend',e=>{let d=e.changedTouches[0].clientX-start;if(Math.abs(d)>50)show(index+(d<0?1:-1))});
+addEventListener('resize',fit);fit();show(Number(location.hash.slice(2)));
+</script></body></html>
